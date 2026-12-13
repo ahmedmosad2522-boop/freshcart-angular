@@ -1,0 +1,235 @@
+<section class="min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-gray-50/50">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto mb-5 text-sm text-gray-500">
+        <ol class="flex flex-wrap items-center gap-2">
+            <li>
+                <a routerLink="/" class="inline-flex items-center gap-1.5 hover:text-emerald-600 transition">
+                    <i class="fa-solid fa-house text-[1.125rem]"></i>
+                    <span
+                        class="text-[1.0625rem] font-medium text-blue-950 hover:text-emerald-600 transition">Home</span>
+                </a>
+            </li>
+
+            <li class="text-gray-600">&gt;</li>
+
+            <li>
+                <a [routerLink]="['/categories', product()?.category?._id, product()?.category?.slug]" class="hover:text-emerald-600 transition
+            text-[1.0625rem] font-medium text-blue-950">
+                    {{product()?.category?.name}}
+                </a>
+            </li>
+
+            <li class="text-gray-600">&gt;</li>
+
+            <li>
+                <a [routerLink]="['/subcategories', product().subcategory?.[0]?._id, product().subcategory?.[0]?.slug]"
+                    class="text-[1.0625rem] font-medium text-blue-950 hover:text-emerald-600 transition">
+                    {{product()?.subcategory?.[0]?.name}}
+                </a>
+            </li>
+
+            <li class="text-gray-600">&gt;</li>
+
+            <li class="text-[1.0625rem] font-medium text-blue-950">
+                {{product().title}}
+            </li>
+        </ol>
+    </nav>
+
+
+    <div class="max-w-6xl mx-auto bg-white rounded-3xl border border-gray-100 shadow-sm p-4 sm:p-6 md:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+            <!-- Product Image Gallery (Left Column) -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+                <!-- Main Image Card -->
+                <div
+                    class="w-full aspect-square bg-white rounded-2xl border border-gray-100 p-4 sm:p-6 flex items-center justify-center overflow-hidden group">
+                    <img [src]="activeImage() || product().imageCover" [alt]="product().title"
+                        class="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
+                </div>
+
+                <!-- Thumbnails Row -->
+                <div class="flex items-center gap-3 mt-2">
+
+                    @for (img of product().images; track img) {
+                    <button type="button" (click)="activeImage.set(img)" [class.border-blue-600]="activeImage() === img"
+                        [class.border-4]="activeImage() === img" [class.border-gray-200]="activeImage() !== img"
+                        [class.border]="activeImage() !== img"
+                        class="w-30 h-30 rounded-[.4375rem]  overflow-hidden p-1.5 bg-white cursor-pointer hover:border-4 hover:border-blue-800 transition-colors duration-500">
+                        <img [src]="img" [alt]="product().title" class="w-full h-full object-contain" />
+                    </button>
+                    }
+
+                </div>
+
+            </div>
+
+            <!-- Product Details & Actions (Right Column) -->
+            <div class="lg:col-span-7 flex flex-col">
+                <!-- Badges (Category & Brand) -->
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span
+                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                        {{product()?.category?.name}}
+                    </span>
+                    <span
+                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
+                        {{product()?.brand?.name}}
+                    </span>
+                </div>
+
+                <!-- Product Title -->
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mb-2">
+                    {{product().title}}
+                </h1>
+
+                <!-- Rating & Review Count -->
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="flex items-center text-amber-400 text-sm gap-0.5" aria-label="4 out of 5 stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star text-amber-400"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-500">
+                        {{product().ratingsAverage}} (31 reviews)
+                    </span>
+                </div>
+
+                <!-- Price -->
+                <div class="text-149 EGP3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
+                    {{product().price | currency: 'GBP'}}
+                </div>
+
+                <!-- Stock Availability Pill -->
+                <div class="mb-5">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        {{product().quantity > 0 ? 'In Stock' : 'out of stock'}}
+                    </span>
+                </div>
+
+                <!-- Product Attributes / Description -->
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                    {{product().description}}
+                </p>
+
+                <!-- Quantity Selector Section -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
+                    <div class="flex items-center gap-4">
+                        <!-- Counter Box -->
+                        <div
+                            class="inline-flex items-center border border-gray-300 rounded-xl bg-white shadow-xs overflow-hidden">
+                            <button type="button" (click)="decreaseQuantity()" aria-label="Decrease quantity"
+                                class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <!-- <span
+                                class="w-12 h-10 flex items-center justify-center text-sm sm:text-base font-semibold text-gray-900 select-none">
+                                {{ quantity() }}
+                            </span> -->
+                            <input type="number" min="1" [value]="quantity()" /*
+                                (input)="quantity.set($any($event.target).value < 1 ? 1 : +$any($event.target).value)"
+                                */ (input)="onQuantityChange($event)"
+                                class="w-14 h-10  text-sm sm:text-[1rem] font-bold bg-transparent focus:outline-none border-none">
+                            <button type="button" (click)="increaseQuantity()" aria-label="Increase quantity"
+                                class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Available Stock Info -->
+                        <span class="text-sm text-gray-500 font-medium">
+                            220 available
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Total Price Card -->
+                <div
+                    class="bg-gray-50/90 border border-gray-100 rounded-2xl p-4 sm:p-5 flex items-center justify-between mb-6 shadow-xs">
+                    <span class="text-sm sm:text-base font-medium text-gray-700">Total Price:</span>
+                    <span class="text-xl sm:text-2xl font-bold text-emerald-600 tracking-tight">{{totalPrice() |
+                        currency: 'GBP'}}</span>
+                </div>
+
+                <!-- Primary Action Buttons (Add to Cart / Buy Now) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <button type="button" (click)="addProduct(product().id)"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-medium py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 shadow-sm transition-all cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span>Add to Cart</span>
+                    </button>
+
+                    <button type="button"
+                        class="w-full bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-medium py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 shadow-sm transition-all cursor-pointer">
+                        <i class="fa-solid fa-bolt text-sm"></i>
+                        <span>Buy Now</span>
+                    </button>
+                </div>
+
+                <!-- Secondary Action Buttons (Wishlist & Share) -->
+                <div class="flex items-center gap-3">
+                    <button type="button"
+                        class="flex-1 border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm transition-all shadow-xs cursor-pointer">
+                        <i class="fa-regular fa-heart text-gray-500 text-sm"></i>
+                        <span>Add to Wishlist</span>
+                    </button>
+
+                    <button type="button" aria-label="Share product"
+                        class="w-11 h-11 border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-600 hover:text-gray-900 rounded-xl flex items-center justify-center transition-all shadow-xs cursor-pointer shrink-0">
+                        <i class="fa-solid fa-share-nodes text-sm"></i>
+                    </button>
+                </div>
+
+
+                <!-- Product Guarantees / Features -->
+                <div class="border-t border-gray-100 pt-6 mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Free Delivery -->
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-truck-fast text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900">Free Delivery</p>
+                            <p class="text-xs text-gray-500">Orders over $50</p>
+                        </div>
+                    </div>
+
+                    <!-- 30 Days Return -->
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-rotate-left text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900">30 Days Return</p>
+                            <p class="text-xs text-gray-500">Money back</p>
+                        </div>
+                    </div>
+
+                    <!-- Secure Payment -->
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900">Secure Payment</p>
+                            <p class="text-xs text-gray-500">100% Protected</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+</section>

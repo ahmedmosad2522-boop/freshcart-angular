@@ -1,0 +1,95 @@
+<section class="bg-linear-to-r from-emerald-600 to-green-500 text-white py-20">
+    <div class="container mx-auto px-4">
+        <!-- Breadcrumb Navigation -->
+        <nav class="flex items-center gap-2 text-sm text-white/85 mb-4" aria-label="Breadcrumb">
+            <a routerLink="/" class="hover:text-white transition-colors">Home</a>
+            @if (categoryDetails()) {
+            <span>/</span>
+            <a routerLink="/categories" class="hover:text-white capitalize transition-colors font-medium">
+                categories
+            </a>
+            <span>/</span>
+            <span class="text-white font-bold capitalize">
+                {{ categoryDetails()?.slug }}
+            </span>
+            }
+
+        </nav>
+
+        <!-- Banner Title & Subtitle -->
+        <div class="flex items-center gap-4">
+            <div
+                class="w-22 h-20 rounded-xl bg-white/15 py-1.5 px-3.5 flex items-center justify-center shrink-0 overflow-hidden">
+                @if (categoryDetails()?.image) {
+
+                <img [src]="categoryDetails()?.image" class="w-full h-full object-cover rounded-[.3125rem]"
+                    [alt]="categoryDetails()?.name">
+
+                }
+                @else {
+                <i class="fa-solid fa-layer-group text-xl text-white"></i>
+                }
+
+            </div>
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight capitalize"> {{categoryDetails()?.slug}} </h1>
+                <p class="text-sm text-white/90 mt-1">
+                    Choose a subcategory to browse products
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Subcategories Section -->
+<section class="py-10 bg-white">
+    <div class="container mx-auto px-4">
+        <!-- Section Sub-Header -->
+        <div class="flex flex-col items-start  gap-4 mb-6">
+            <a routerLink=""
+                class="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-emerald-600 transition-colors">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+                <span>Back to Categories</span>
+            </a>
+
+            <h2 class="text-xl font-bold text-shadow-black hover:text-black/30 transition-colors duration-200">
+                {{ subcategories().length }} Subcategories in {{ categoryDetails()?.name }}
+            </h2>
+        </div>
+
+        <!-- Subcategories Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Subcategory Card -->
+            @for (sub of subcategories(); track sub._id) {
+
+            <div
+                class="group rounded-2xl border border-emerald-100 bg-emerald-50/30 p-6 transition-all duration-300 hover:bg-white hover:border-emerald-300 hover:shadow-md">
+                <!-- Main Card Anchor -->
+                <a [routerLink]="['/products']" [queryParams]="{subcategory: sub._id}"
+                    class="block focus:outline-none cursor-pointer">
+                    <!-- Subcategory Icon Badge -->
+                    <div
+                        class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105">
+                        <i class="fa-solid fa-folder text-xl"></i>
+                    </div>
+
+                    <!-- Subcategory Title -->
+                    <h3 class="text-base font-bold text-emerald-700 mb-3">
+                        {{ sub.name }}
+                    </h3>
+                </a>
+
+                <!-- Browse Products Link (Revealed on Card Hover) -->
+                <a routerLink="[/products]" [queryParams]="{subcategory: sub._id}"
+                    class="inline-flex items-center cursor-pointer gap-1.5 text-sm font-medium text-emerald-600 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 hover:underline">
+                    <span>Browse Products</span>
+                    <i
+                        class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+            </div>
+
+            }
+
+        </div>
+    </div>
+</section>

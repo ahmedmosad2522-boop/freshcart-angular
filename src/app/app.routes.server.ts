@@ -1,8 +1,60 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
+
+  {
+    path: 'login', 
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: 'register', 
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: 'forget', 
+    renderMode: RenderMode.Prerender
+  },
+
+  {
+    path: 'cart', 
+    renderMode: RenderMode.Client
+  },
+  {
+    path: 'wishlist', 
+    renderMode: RenderMode.Client
+  },
+  {
+    path: 'allorders', 
+    renderMode: RenderMode.Client
+  },
+  {
+    path: 'checkout/:id', 
+    renderMode: RenderMode.Client
+  },
+
+  {
+    path: '', renderMode: RenderMode.Server
+  },
+  {
+    path: 'shop', renderMode: RenderMode.Server
+  },
+  {
+    path: 'shop/:id/:slug', renderMode: RenderMode.Server
+  },
+  {
+    path: 'brands', renderMode: RenderMode.Server
+  },
+  {
+    path: 'brands/:id', renderMode: RenderMode.Server
+  },
+  {
+    path: 'categories', renderMode: RenderMode.Server
+  },
+  {
+    path: 'categories/:id/:slug', renderMode: RenderMode.Server
+  },
   {
     path: '**',
-    renderMode: RenderMode.Prerender
+    renderMode: RenderMode.Server
   }
 ];

@@ -1,0 +1,46 @@
+<section class="bg-linear-to-r from-emerald-600 via-green-600 to-emerald-500 text-white py-8 md:py-10 shadow-sm">
+    <div class="container mx-auto px-4">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-emerald-100/90 mb-4">
+            <a routerLink="/" class="hover:text-white transition-colors">Home</a>
+            <span class="text-emerald-200/70">/</span>
+            <span class="text-white font-medium">All Products</span>
+        </nav>
+
+        <!-- Header Content -->
+        <div class="flex items-center gap-4">
+            <div
+                class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/20 flex items-center justify-center shrink-0 shadow-xs">
+                <i class="fa-solid fa-box-open text-xl sm:text-2xl text-white"></i>
+            </div>
+
+            <div>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                    All Products
+                </h1>
+                <p class="text-xs sm:text-sm md:text-base text-emerald-50/90 mt-1">
+                    Explore our complete product collection
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container mx-auto px-4">
+
+        <h3 class="text-[1.0625rem]  font-medium text-gray-600 mt-6">
+            Showing <span class="font-bold text-red-900">{{ productData().length }}</span> products
+        </h3>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 my-7">
+
+            @for (product of productData(); track product._id) {
+
+            <app-card [product]="product"></app-card>
+
+            }
+
+        </div>
+    </div>
+</section>

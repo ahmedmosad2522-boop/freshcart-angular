@@ -1,0 +1,286 @@
+<section class="min-h-screen bg-white flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8 font-sans">
+
+    <!-- Main Grid Container -->
+    <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 items-center gap-8 lg:gap-10">
+
+        <!-- ================= LEFT SIDE ================= -->
+        <!-- Image & Information -->
+
+        <div class="flex flex-col items-center text-center order-1">
+
+            <!-- Illustration Image -->
+            <div class="w-full max-w-125 bg-white rounded-2xl shadow-lg overflow-hidden">
+
+                <!-- Add Your Image Here -->
+                <img src="/images/2e5810ff3e-e750761ebcd4ae5907db.png" alt="FreshCart Shopping"
+                    class="w-full h-full object-contain" />
+
+            </div>
+
+
+            <!-- Heading -->
+            <div class="mt-5 px-2">
+
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
+                    FreshCart - Your One-Stop Shop for Fresh Products
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed max-w-lg mx-auto">
+                    Join thousands of happy customers who trust FreshCart for their daily grocery needs
+                </p>
+
+            </div>
+
+
+            <!-- Features -->
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 mt-5 text-xs text-slate-500">
+
+                <!-- Free Delivery -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-emerald-600"></i>
+                    <span>Free Delivery</span>
+                </div>
+
+                <!-- Secure Payment -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                    <span>Secure Payment</span>
+                </div>
+
+                <!-- Support -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-emerald-600"></i>
+                    <span>24/7 Support</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+        <!-- Login Form -->
+
+        <div class="w-full bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8 lg:p-10 order-2">
+
+            <!-- Logo & Welcome -->
+            <div class="text-center mb-7">
+
+                <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">
+                    <span class="text-emerald-600">Fresh</span>Cart
+                </h2>
+
+                <h3 class="text-xl font-bold text-slate-900 mt-3">
+                    Welcome Back!
+                </h3>
+
+                <p class="text-sm text-slate-600 mt-2">
+                    Sign in to continue your fresh shopping experience
+                </p>
+
+            </div>
+
+
+
+            <!-- Social Login Buttons -->
+            <div class="space-y-2.5">
+
+                <!-- Google -->
+                <button type="button" class="w-full flex items-center justify-center gap-3 py-2.5 px-4
+                           border border-gray-200 rounded-xl text-sm text-slate-700
+                           hover:bg-gray-50 hover:border-gray-300
+                           transition-all duration-200 cursor-pointer">
+
+                    <i class="fa-brands fa-google text-red-500 text-base"></i>
+
+                    <span>Continue with Google</span>
+
+                </button>
+
+
+                <!-- Facebook -->
+                <button type="button" class="w-full flex items-center justify-center gap-3 py-2.5 px-4
+                           border border-gray-200 rounded-xl text-sm text-slate-700
+                           hover:bg-gray-50 hover:border-gray-300
+                           transition-all duration-200 cursor-pointer">
+
+                    <i class="fa-brands fa-facebook text-blue-600 text-base"></i>
+
+                    <span>Continue with Facebook</span>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Divider -->
+            <div class="flex items-center gap-3 my-6">
+
+                <div class="flex-1 h-px bg-gray-200"></div>
+
+                <span class="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                    OR CONTINUE WITH EMAIL
+                </span>
+
+                <div class="flex-1 h-px bg-gray-200"></div>
+
+            </div>
+
+
+
+            <!-- Login Form -->
+            <form (ngSubmit)="submitForm()" [formGroup]="loginForm" class="space-y-5">
+
+                <!-- Email Field -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-800 mb-2">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <i
+                            class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+
+                        <input formControlName="email" type="email" placeholder="Enter your email" class="w-full pl-10 pr-4 py-2.5 text-sm text-slate-800
+                            border border-gray-200 rounded-xl bg-white
+                            placeholder:text-gray-400
+                            outline-none
+                            focus:border-emerald-500
+                            focus:ring-2 focus:ring-emerald-500/20
+                            transition-all duration-200" />
+                    </div>
+                </div>
+                <!-- Invalid Input State -->
+                @let emailControl = loginForm.get('email') ;
+                @if (emailControl?.invalid && emailControl?.touched) {
+                <div class="border-l-2 border-red-600 pl-2.5 py-0.5 space-y-1 mt-1">
+                    @if (emailControl?.hasError('required')) {
+                    <p class="text-xs text-red-600 font-medium leading-tight">Full Name is required.</p>
+                    }
+                    @else if (emailControl?.hasError('email')) {
+                    <p class="text-xs text-red-600 font-medium leading-tight">Please enter a Valid email address.</p>
+                    }
+                </div>
+                }
+
+
+
+                <!-- Password Field -->
+                <div>
+
+                    <div class="flex items-center justify-between mb-2">
+
+                        <label class="text-xs font-semibold text-slate-800">
+                            Password
+                        </label>
+
+                        <a routerLink="/forget"
+                            class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 transition-colors">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+                    <div class="relative">
+                        <i
+                            class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+
+                        <input formControlName="password" type="password" placeholder="Enter your password" class="w-full pl-10 pr-11 py-2.5 text-sm text-slate-800
+                            border border-gray-200 rounded-xl bg-white
+                            placeholder:text-gray-400
+                            outline-none
+                            focus:border-emerald-500
+                            focus:ring-2 focus:ring-emerald-500/20
+                            transition-all duration-200" />
+                        <i
+                            class="fa-solid fa-eye absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm cursor-pointer"></i>
+                    </div>
+                    <!-- Invalid Input State -->
+                    @let passwordControl = loginForm.get('password') ;
+                    @if (passwordControl?.invalid && passwordControl?.touched) {
+                    <div class="border-l-2 border-red-600 pl-2.5 py-0.5 space-y-1 mt-1">
+                        @if (passwordControl?.hasError('required')) {
+                        <p class="text-xs text-red-600 font-medium leading-tight">password is required.</p>
+                        }
+                        @else if (passwordControl?.hasError('pattern')) {
+                        <p class="text-xs text-red-600 font-medium leading-tight">Must contain at least 8 chars, 1
+                            uppercase, 1 lowercase, 1 number, and 1 special.</p>
+                        }
+                    </div>
+                    }
+
+                </div>
+
+
+
+                <!-- Remember Me -->
+                <div class="flex items-center gap-2">
+
+                    <input type="checkbox" id="remember" class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer" />
+
+                    <label for="remember" class="text-xs text-slate-600 cursor-pointer">
+                        Keep me signed in
+                    </label>
+
+                </div>
+
+
+
+                <!-- Sign In Button -->
+                <button type="submit" (ngSubmit)="submitForm()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700
+                        active:scale-[0.99]
+                        text-white text-sm font-bold rounded-xl
+                        shadow-md hover:shadow-lg
+                        transition-all duration-200 cursor-pointer">
+                    Sign In
+                </button>
+
+            </form>
+
+
+
+            <!-- Create Account -->
+            <div class="mt-7 pt-5 border-t border-gray-100 text-center">
+
+                <p class="text-sm text-slate-600">
+
+                    New to FreshCart?
+
+                    <a routerLink="/register"
+                        class="font-bold text-emerald-600 hover:text-emerald-700 ml-1 transition-colors">
+                        Create an account
+                    </a>
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Trust Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 mt-5 text-2xs text-slate-500">
+
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>SSL Secured</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-users"></i>
+                    <span>50K+ Users</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-star"></i>
+                    <span>4.9 Rating</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

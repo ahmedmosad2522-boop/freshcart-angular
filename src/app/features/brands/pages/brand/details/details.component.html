@@ -1,0 +1,86 @@
+<section class="w-full bg-linear-to-r from-emerald-600 via-emerald-500 to-green-500 text-white">
+    <div class="container mx-auto px-4 py-12">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-white/80 mb-5">
+            <a routerLink="/" class="hover:text-white transition-colors text-[1.0625rem] font-medium">Home</a>
+            <span>/</span>
+            <a routerLink="/brands" class="hover:text-white transition-colors text-[1.0625rem] font-medium">Brands</a>
+            <span>/</span>
+            <span class="text-white text-[1.0625rem] font-medium">{{brandDetails().name}}</span>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <div
+                class="w-20 h-20  rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 p-2.5 flex items-center justify-center shrink-0 overflow-hidden">
+                <img [src]="brandDetails().image" [alt]="brandDetails().name"
+                    class="w-full h-full object-contain bg-white rounded-lg p-1" />
+            </div>
+
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+                    {{brandDetails().name}}
+                </h1>
+                <p class="sm:text-[.75rem] text-[1.125rem] font-medium text-white/85 mt-1">
+                    Shop {{ brandDetails().name }} products
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container mx-auto px-4 pt-6 pb-2">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-4">
+        <div class="flex flex-wrap items-center gap-2.5 text-sm">
+            <span class="inline-flex items-center gap-1.5 text-gray-600 font-medium">
+                <i class="fa-solid fa-filter text-xs text-gray-500"></i>
+                <span>Active Filters:</span>
+            </span>
+
+            <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/80 text-purple-700 text-xs sm:text-sm font-medium">
+                <i class="fa-solid fa-tag text-xs"></i>
+                <span>Brand Name</span>
+                <a routerLink="" class="hover:text-purple-950 transition-colors leading-none">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </a>
+            </span>
+
+            <a routerLink=""
+                class="text-xs sm:text-sm text-gray-600 underline hover:text-gray-900 transition-colors ml-1">
+                Clear all
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="container mx-auto px-4 py-6">
+    <p class="text-sm text-gray-500 mb-4">
+        Showing {{ brandProducts().length }} products
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        @for (product of brandProducts(); track product._id) {
+        <app-card [product]="product" />
+        }@empty {
+
+        <div class="col-span-full py-16 flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-box-open text-2xl"></i>
+            </div>
+
+            <h2 class="text-lg font-bold text-gray-900">
+                No Products Found
+            </h2>
+
+            <p class="text-sm text-gray-500 mt-1">
+                No products match your current filters.
+            </p>
+
+            <a routerLink="/products"
+                class="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+                View All Products
+            </a>
+        </div>
+
+        }
+    </div>
+</section>

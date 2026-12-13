@@ -1,0 +1,234 @@
+<header class="w-full font-sans sticky top-0 z-50 shadow-xs bg-white">
+    <!-- Top Announcement & Utility Bar -->
+    <div class=" border-b border-b-gray-100  transition-colors duration-200 py-2">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-xs flex flex-wrap items-center justify-between gap-3 text-gray-600 dark:text-gray-400">
+
+            <!-- Top Left: Announcements / Perks -->
+            <div class="flex items-center flex-wrap gap-5 sm:gap-7">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-emerald-600 dark:text-emerald-500 text-[1rem]"></i>
+                    <span class="font-medium text-gray-700 dark:text-gray-600 text-[.9375rem]">
+                        {{langService.t('FreeShippingonOrders')}}
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-gift text-emerald-600 dark:text-emerald-500 text-[1rem]"></i>
+                    <span class="font-medium text-gray-700 dark:text-gray-600 text-[.9375rem]">
+                        {{langService.t('newArrivals')}} </span>
+                </div>
+            </div>
+
+            <!-- Top Right: Contact Info & Auth Links -->
+            <div class="flex items-center flex-wrap gap-4 sm:gap-6 ms-auto">
+                <a href="tel:+18001234567"
+                    class="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-400">
+                    <i class="fa-solid fa-phone text-gray-500 dark:text-gray-700 text-[1rem]"></i>
+                    <span class="text-[1rem] font-medium">+1 (800) 123-4567</span>
+                </a>
+
+                <a href="mailto:support@freshcart.com"
+                    class="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-400">
+                    <i class="fa-regular fa-envelope text-gray-500 dark:text-gray-700 text-[1rem]"></i>
+                    <span class="text-[1rem] font-medium"> {{langService.t('support@freshcart.com')}} </span>
+                </a>
+
+                <span class="h-3 w-px bg-gray-300 dark:bg-gray-700 hidden sm:inline-block"></span>
+
+                <div class="flex items-center gap-4 cursor-pointer">
+                    <a routerLink="/login"
+                        class="inline-flex items-center gap-1.5 font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-400">
+                        <i class="fa-regular fa-user text-[1rem] "></i>
+                        <span>{{langService.t('signIn')}}</span>
+                    </a>
+                    <a routerLink="/register"
+                        class="inline-flex items-center gap-1.5 font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-400">
+                        <i class="fa-solid fa-user-plus text-[1rem] r"></i>
+                        <span> {{langService.t('signUp')}} </span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4 lg:gap-6">
+            <!-- Brand Logo -->
+            <a routerLink="/" class="flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-cart-shopping text-emerald-600 text-2xl"></i>
+                <span class="text-2xl font-extrabold tracking-tight text-slate-900">
+                    FreshCart
+                </span>
+            </a>
+
+            <!-- Desktop Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-md mx-2">
+                <div class="relative w-full flex items-center">
+                    <input type="text" placeholder="Search for products, brands and more..."
+                        class="w-full pl-5 pr-12 py-2.5 text-sm text-gray-800 bg-white border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 placeholder-gray-400 transition-all" />
+                    <button type="button" aria-label="Search"
+                        class="absolute right-1.5 w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center transition-all cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-gray-700 shrink-0">
+                <a routerLink="/" routerLinkActive="!text-emerald-600 font-semibold"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="hover:text-emerald-600 transition-colors cursor-pointer">
+                    {{langService.t('home')}}
+                </a>
+
+                <a routerLink="/shop" routerLinkActive="!text-emerald-600 font-semibold"
+                    class="hover:text-emerald-600 transition-colors cursor-pointer">
+                    {{langService.t('shop')}}
+                </a>
+
+                <!-- Categories with Dropdown -->
+                <div class="relative group">
+                    <button type="button"
+                        class="flex items-center gap-1 text-gray-700 hover:text-emerald-600 font-medium transition-colors cursor-pointer py-1">
+                        <span>{{langService.t('categories')}}</span>
+                        <i
+                            class="fa-solid fa-chevron-down text-[11px] text-gray-500 transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+
+                    <div class="absolute left-0 top-full pt-2 w-52 hidden group-hover:block z-50">
+                        <div class="bg-white border border-gray-100 rounded-xl shadow-lg py-2 text-sm">
+                            <a routerLink="/categories"
+                                class="block px-4 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                {{langService.t('allCategories')}}
+                            </a>
+                            @for (cat of categories(); track cat._id) {
+                            <a [routerLink]="['/products']" [queryParams]="{category: cat._id}"
+                                class="block px-4 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                {{ langService.t(cat.name) }}
+                            </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <a routerLink="/brands" routerLinkActive="!text-emerald-600 font-semibold"
+                    class="hover:text-emerald-600 transition-colors cursor-pointer">
+                    {{langService.t('brands')}}
+                </a>
+            </div>
+
+            <!-- Right Actions: Support, Wishlist, Cart & Auth -->
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <!-- Support Widget -->
+                <a routerLink="/contact-us" class="hidden xl:flex items-center gap-2.5 cursor-pointer group">
+                    <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-headset text-base"></i>
+                    </div>
+                    <div class="flex flex-col text-left leading-tight">
+                        <span class="text-[11px] text-gray-400 font-normal">Support</span>
+                        <span class="text-xs font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+                            {{langService.t('help247')}}
+                        </span>
+                    </div>
+                </a>
+
+                <span class="h-7 w-px bg-gray-200 hidden xl:inline-block"></span>
+
+                <div role="group" aria-label="Language"
+                    class="me-2 hidden rounded-full border border-gray-200 bg-gray-50 p-1 sm:inline-flex">
+                    <button (click)="langService.toggleLang()" type="button" aria-pressed="true"
+                        [class]="langService.lang() === 'en'
+                        ? 'cursor-pointer rounded-full bg-emerald-600 px-4 py-1.5 font-semibold text-white transition' : 'cursor-pointer rounded-full px-4 py-1.5 font-semibold text-gray-700 transition' ">
+                        EN
+                    </button>
+                    <button (click)="langService.toggleLang()" type="button" aria-pressed="false" lang="ar" [class]="langService.lang() === 'ar'
+                    ? 'cursor-pointer rounded-full bg-emerald-600 px-4 py-1.5 font-semibold text-white transition' : '
+                    cursor-pointer rounded-full px-4 py-1.5 font-semibold text-gray-700 transition' ">
+                        عربي
+                    </button>
+                </div>
+
+                <!-- Wishlist Icon -->
+                <a routerLink="/wishlist" class="text-gray-600 hover:text-emerald-600 transition-colors p-1.5"
+                    title="Wishlist">
+                    <i class="fa-regular fa-heart text-xl"></i>
+                </a>
+
+                <!-- Cart Icon with Badge -->
+                <a routerLink="/cart" class="relative text-gray-700 hover:text-emerald-600 transition-colors p-1.5"
+                    title="Shopping Cart">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span
+                        class="absolute -top-0.5 -right-1 bg-emerald-600 text-white text-[11px] font-bold rounded-full min-w-4.5 h-4.5 px-1 flex items-center justify-center">
+                        {{ count() }}
+                    </span>
+                </a>
+
+                <!-- Auth Button -->
+                @if (isLogged()) {
+                <button type="button" (click)="singOut()"
+                    class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2 transition-all cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                    <span>{{langService.t('signOut')}}</span>
+                </button>
+                } @else {
+                <a routerLink="/login"
+                    class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2 transition-all cursor-pointer">
+                    <i class="fa-regular fa-user text-sm"></i>
+                    <span>{{langService.t('signIn')}}</span>
+                </a>
+                }
+
+                <!-- Mobile Menu Button -->
+                <button type="button" data-collapse-toggle="mobile-navbar-menu"
+                    class="inline-flex lg:hidden items-center justify-center p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+                    aria-controls="mobile-navbar-menu" aria-expanded="false">
+                    <span class="sr-only"> {{langService.t('openMenu')}} </span>
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar (< md screens) -->
+        <div class="px-4 pb-3 md:hidden">
+            <div class="relative flex items-center">
+                <input type="text" placeholder="Search for products, brands and more..."
+                    class="w-full pl-4 pr-11 py-2 text-sm text-gray-800 bg-white border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 placeholder-gray-400 transition-all" />
+                <button type="button" aria-label="Search"
+                    class="absolute right-1.5 w-7 h-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-navbar-menu" class="hidden lg:hidden border-t border-gray-100 bg-gray-50">
+            <div class="px-4 py-3 space-y-1.5 text-sm font-medium">
+                <a routerLink="/" routerLinkActive="text-emerald-600 font-semibold bg-emerald-50"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                    Home
+                </a>
+                <a routerLink="/shop" routerLinkActive="text-emerald-600 font-semibold bg-emerald-50"
+                    class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                    Shop
+                </a>
+                <a routerLink="/categories" routerLinkActive="text-emerald-600 font-semibold bg-emerald-50"
+                    class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                    Categories
+                </a>
+                <a routerLink="/brands" routerLinkActive="text-emerald-600 font-semibold bg-emerald-50"
+                    class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                    Brands
+                </a>
+                <a routerLink="/contact-us" routerLinkActive="text-emerald-600 font-semibold bg-emerald-50"
+                    class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </nav>
+
+</header>

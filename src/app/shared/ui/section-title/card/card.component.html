@@ -1,0 +1,81 @@
+<article
+    class="mt-6 group relative bg-white  border-2 border-gray-100 dark:border-gray-300 rounded-2xl px-3 shadow-xs hover:shadow-md  flex flex-col justify-between hover:-translate-y-2 transition-transform duration-500">
+    <!-- Quick Action Icons -->
+    <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
+        <button type="button" (click)="addWishlist(product().id)" aria-label="Add to Wishlist"
+            class="cursor-pointer w-7 h-7 bg-white dark:bg-gray-700 rounded-full border border-gray-100 dark:border-gray-600 shadow-xs flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-200 transition-colors">
+            <i class="fa-regular fa-heart text-xs" [class.fa-solid]="isWishlist()" [class.fa-regular]="!isWishlist()"
+                [class.text-red-600]="isWishlist()"></i>
+        </button>
+        <button type="button" aria-label="Compare"
+            class="cursor-pointer w-7 h-7 bg-white dark:bg-gray-700 rounded-full border border-gray-100 dark:border-gray-600 shadow-xs flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:border-emerald-200 transition-colors">
+            <i class="fa-solid fa-arrows-rotate text-[11px]"></i>
+        </button>
+        <button [routerLink]="['/shop', product().id , product().slug]" type="button" aria-label="Quick View"
+            class="cursor-pointer  w-7 h-7 bg-white dark:bg-gray-700 rounded-full border border-gray-100 dark:border-gray-600 shadow-xs flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:border-emerald-200 transition-colors">
+            <i class="fa-regular fa-eye text-[11px]"></i>
+        </button>
+    </div>
+
+    <!-- Product Image -->
+    <div class="w-full bg-white aspect-square flex items-center justify-center overflow-hidden mb-3  ">
+        @if (discountPercent() > 0) {
+        <span
+            class="absolute top-10 left-7 z-10 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-sm">
+            -{{ discountPercent() }}%
+        </span>
+        }
+
+        <img [src]="product().imageCover" [alt]="product().title"
+            class="w-55 h-75 mt-5 object-contain mr-5  border border-amber-50 p-0.5">
+    </div>
+
+    <!-- Product Info -->
+    <div>
+        <span class="text-xs text-[.9375rem] dark:text-gray-800 font-medium"> {{product().category.name}}
+        </span>
+        <h3
+            class="text-sm font-semibold text-gray-800 dark:text-gray-600 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer truncate mt-0.5">
+            {{product().title}}
+        </h3>
+
+        <!-- Rating -->
+        <div class="flex items-center  gap-1 mt-1">
+            <div class="flex items-center text-amber-400 text-xs gap-0.5">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
+            </div>
+            <span class="text-xs text-gray-500 dark:text-gray-600 font-bold ml-1">
+                {{product().ratingsAverage}} {{product().ratingsQuantity}}
+            </span>
+        </div>
+
+        <!-- Price & Add to Cart -->
+        <div class="flex items-center justify-between my-3 ">
+            <div class="flex items-center gap-2">
+                @if (product().priceAfterDiscount && product().priceAfterDiscount! < product().price) { <span
+                    class="text-base font-bold text-emerald-600">
+                    {{ product().priceAfterDiscount | currency:'GBP':'symbol' }}
+                    </span>
+
+                    <span class="text-base font-bold text-gray-700 line-through"> {{product().price |
+                        currency:'GBP':'symbol'}}
+                    </span>
+
+                    } @else {
+                    <span class="text-base font-bold text-gray-700 ">
+                        {{ product().price | currency:'GBP':'symbol' }}
+                    </span>
+                    }
+            </div>
+            <button (click)="addProduct(product().id)" type="button" aria-label="Add to cart"
+                class="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer">
+                <i class="fa-solid fa-plus text-[1rem]"></i>
+            </button>
+        </div>
+
+    </div>
+</article>

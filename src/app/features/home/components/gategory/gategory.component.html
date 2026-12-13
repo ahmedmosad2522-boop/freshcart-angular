@@ -1,0 +1,119 @@
+<section class="my-10">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between gap-4 mb-6">
+            <app-section-title title="Shop By" highlight="Category"></app-section-title>
+
+            <a routerLink="" class="text-sm font-medium text-[#007A55] hover:underline shrink-0">
+                View All Categories &rarr;
+            </a>
+        </div>
+
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+
+            @for (category of gategoryData(); track category._id) {
+            <a [routerLink]="['/categories', category._id, category.slug]"
+                class="group flex cursor-pointer flex-col items-center justify-center rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#007A55]/30 hover:shadow-md">
+
+                <div class="mb-3 h-20 w-20 overflow-hidden rounded-full bg-gray-100">
+                    <img [src]="category.image" [alt]="category.name">
+                </div>
+
+                <h3
+                    class="text-center text-sm font-semibold text-gray-800 transition-colors group-hover:text-[#007A55]">
+                    {{category.name}}
+                </h3>
+
+            </a>
+            }
+
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="py-20">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Banner 1: Deal of the Day -->
+            <div
+                class="animate-card-left relative overflow-hidden rounded-2xl bg-linear-to-r from-emerald-600 via-emerald-500 to-teal-500 p-8 sm:p-8 text-white shadow-sm">
+                <!-- Decorative Circles -->
+                <span class="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-white/10"></span>
+                <span
+                    class="pointer-events-none absolute -bottom-12 -right-4 h-28 w-28 rounded-full bg-white/10"></span>
+
+                <div class="relative z-10 flex flex-col items-start">
+                    <span
+                        class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-medium backdrop-blur-xs mb-4">
+                        <i class="fa-solid fa-fire text-amber-300"></i>
+                        Deal of the Day
+                    </span>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        Fresh Organic Fruits
+                    </h2>
+                    <p class="mt-1.5 text-sm sm:text-base text-white/90">
+                        Get up to 40% off on selected organic fruits
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap items-baseline gap-2.5">
+                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                            40% OFF
+                        </span>
+                        <span class="text-xs sm:text-sm text-white/85">
+                            Use code: <strong class="font-semibold text-white">ORGANIC40</strong>
+                        </span>
+                    </div>
+
+                    <a routerLink="/shop" [queryParams]="{ deal: 'organic40' }"
+                        class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 shadow-xs transition hover:bg-emerald-50 active:scale-95">
+                        <span>Shop Now</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Banner 2: New Arrivals -->
+            <div
+                class="animate-card-right relative overflow-hidden rounded-2xl bg-linear-to-r from-amber-500 via-orange-500 to-rose-500 p-6 sm:p-8 text-white shadow-sm">
+                <!-- Decorative Circles -->
+                <span class="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-white/10"></span>
+                <span
+                    class="pointer-events-none absolute -bottom-12 -right-4 h-28 w-28 rounded-full bg-white/10"></span>
+
+                <div class="relative z-10 flex flex-col items-start">
+                    <span
+                        class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-medium backdrop-blur-xs mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-200"></i>
+                        New Arrivals
+                    </span>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        Exotic Vegetables
+                    </h2>
+                    <p class="mt-1.5 text-sm sm:text-base text-white/90">
+                        Discover our latest collection of premium vegetables
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap items-baseline gap-2.5">
+                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                            25% OFF
+                        </span>
+                        <span class="text-xs sm:text-sm text-white/85">
+                            Use code: <strong class="font-semibold text-white">FRESH25</strong>
+                        </span>
+                    </div>
+
+                    <a routerLink="/shop" [queryParams]="{ collection: 'fresh25' }"
+                        class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-orange-600 shadow-xs transition hover:bg-orange-50 active:scale-95">
+                        <span>Explore Now</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

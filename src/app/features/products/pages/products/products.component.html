@@ -1,0 +1,168 @@
+<section class="min-h-screen bg-white">
+    <!-- Green Top Header Banner -->
+    <div class="bg-linear-to-r from-emerald-500 to-green-500 text-white py-8">
+        <div class="container mx-auto px-4">
+            <!-- Breadcrumb -->
+            <nav class="text-xs sm:text-sm text-emerald-50/90 mb-4 flex items-center gap-2">
+                <a routerLink="/" class="text-[.9375rem] hover:text-white">Home</a>
+                <span>/</span>
+                @if ( subCategoryId() ) {
+                <a routerLink="/categories" class="text-[1rem] hover:text-white">categories</a>
+                <span>/</span>
+                <span class="font-medium text-white text-[1rem]"> {{ subCategoryName() }} </span>
+                }@else {
+                <span class="font-medium text-white text-[1rem]">All Products</span>
+                }
+            </nav>
+
+            <!-- Title + Icon Badge -->
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                    @if ( subCategoryId() ) {
+                    <i class="fa-solid fa-folder text-xl text-white"></i>
+                    }@else {
+                    <i class="fa-solid fa-box-open text-xl text-white"></i>
+                    }
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        @if (subCategoryId()) {
+                        {{ subCategoryName() }}
+                        }@else {
+                        All Products
+                        }
+                    </h1>
+                    <p class="text-sm text-emerald-50/90 mt-0.5">
+                        @if( subCategoryId() ){
+                        Browse {{ subCategoryName() }} products
+                        }@else {
+                        Explore our complete product collection
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Active Filters Bar -->
+        <div class="flex flex-wrap items-center gap-2.5 text-sm mb-3">
+            <span class="inline-flex items-center gap-1.5 text-gray-600 font-medium">
+                <i class="fa-solid fa-filter text-[1rem] text-gray-800"></i>
+                <h3 class="text-[.9375rem] font-medium text-gray-800">Active Filters:</h3>
+            </span>
+
+            <a routerLink="/products" (click)="clearSubCatgory()"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-200 text-emerald-800 font-medium text-xs sm:text-sm hover:bg-emerald-200/50 transition">
+                <i class="fa-solid fa-folder text-xs"></i>
+                <span class="font-medium text-[1rem]"> {{subCategoryName()}} </span>
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </a>
+
+            <button type="button" (click)="clearSubCatgory()"
+                class="text-[1.0625rem] font-bold sm:text-sm text-gray-500 underline hover:text-gray-900 cursor-pointer ml-1">
+                Clear all
+            </button>
+        </div>
+
+        <!-- Results Count -->
+        <p class="text-sm text-gray-500 mb-6">
+            Showing {{products().length}} product
+        </p>
+
+        <!-- Products Grid (Static Design) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-14">
+            @for (product of products(); track product._id) {
+            <div
+                class="group bg-white rounded-2xl border border-gray-200 p-4 flex flex-col justify-between transition hover:shadow-md">
+                <div>
+                    <div class="relative bg-gray-50/70 rounded-xl p-4 mb-4 flex items-center justify-center h-48">
+                        <span
+                            class="absolute top-3 left-3 bg-red-600 text-white text-xs font-semibold px-2.5 py-0.5 rounded-md">
+                            - {{getDiscountPercent(product)}} %
+                        </span>
+
+                        <div class="absolute top-3 right-3 flex flex-col gap-2">
+                            <button type="button"
+                                class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-red-500 flex items-center justify-center shadow-2xs cursor-pointer"
+                                aria-label="Wishlist">
+                                <i class="fa-regular fa-heart text-xs"></i>
+                            </button>
+                            <button type="button"
+                                class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-emerald-600 flex items-center justify-center shadow-2xs cursor-pointer"
+                                aria-label="Compare">
+                                <i class="fa-solid fa-arrows-rotate text-xs"></i>
+                            </button>
+                            <button type="button"
+                                class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-emerald-600 flex items-center justify-center shadow-2xs cursor-pointer"
+                                aria-label="Quick View">
+                                <i class="fa-regular fa-eye text-xs"></i>
+                            </button>
+                        </div>
+
+                        <img [src]="product.imageCover" [alt]="product.title"
+                            class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105" />
+                    </div>
+
+                    <p class="text-[1rem] text-gray-600 mb-1 font-medium"> {{product.category?.name}} </p>
+                    <h3 class="text-sm font-semibold text-gray-800 line-clamp-2 mb-2">
+                        {{product.title}}
+                    </h3>
+
+                    <div class="flex items-center gap-1.5 text-xs mb-3">
+                        <div class="flex items-center gap-0.5 text-amber-400 text-[1rem]">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <span class="text-gray-800 text-[1rem] font-medium">
+                            {{product.ratingsAverage}} {{product.ratingsQuantity}}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <div>
+                        <p class="text-sm font-bold text-emerald-600">
+                            {{ product.price | currency:'EGP': 'code': '1.0-2'}}
+                        </p>
+                        <p class="text-xs text-gray-400 line-through">
+                            {{ product.price | currency:'EGP': 'code': '1.0-2'}}
+                        </p>
+                    </div>
+
+                    <button type="button" (click)="addProduct(product._id)"
+                        class="w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition cursor-pointer"
+                        aria-label="Add to cart">
+                        <i class="fa-solid fa-plus text-sm"></i>
+                    </button>
+                </div>
+            </div>
+            }@empty {
+            <!-- Empty State: No Products Found (Static Design) -->
+            <div
+                class="py-16 flex flex-col items-center justify-center text-center  border-t border-gray-100 col-span-full">
+                <div
+                    class="sm:w-16 sm:h-16 lg:w-25 lg:h-25 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-box-open text-3xl"></i>
+                </div>
+                <h2 class="sm:text-lg md:text-[1.5625rem] font-bold text-gray-900 mb-1">
+                    No Products Found
+                </h2>
+                <p class="sm:text-sm md:text-[1.125rem] text-gray-800 mb-6">
+                    No products match your current filters.
+                </p>
+                <button type="button"
+                    class="px-10 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xl font-semibold transition cursor-pointer">
+                    View All Products
+                </button>
+            </div>
+            }
+        </div>
+
+
+    </div>
+</section>

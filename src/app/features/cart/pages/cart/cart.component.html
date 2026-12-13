@@ -1,0 +1,425 @@
+<!-- ================= Shopping Cart Page ================= -->
+
+<section class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- ================= Page Header ================= -->
+
+        <div class="mb-9">
+
+            <!-- Breadcrumb -->
+            <div class="flex items-center gap-2 text-sm mb-5">
+
+                <a href="#" class="text-slate-800 font-bold hover:text-emerald-400 transition-colors">
+                    Home
+                </a>
+
+                <i class="fa-solid fa-chevron-right text-2xs text-gray-400"></i>
+
+                <span class="text-slate-900 font-medium">
+                    Shopping Cart
+                </span>
+
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-3">
+
+                <div class="w-14 h-14 bg-emerald-600 rounded-xl flex items-center justify-center text-white shrink-0">
+
+                    <i class="fa-solid fa-cart-shopping text-2xl"></i>
+
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Shopping Cart
+                </h1>
+
+            </div>
+
+
+            <!-- Cart Items Count -->
+            <p class="text-sm sm:text-base text-slate-500 mt-3">
+
+                You have
+
+                <span class="font-bold text-emerald-600"> {{cartDetails()?.products?.length}} item</span>
+
+                in your cart
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= Main Grid ================= -->
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
+
+            <!-- ================= Left Side: Cart Items ================= -->
+
+            <div class="lg:col-span-2 min-w-0">
+
+                @for (item of cartDetails().products; track item.product.id) {
+
+                <!-- Product Card -->
+                <div class="bg-white my-4 border border-gray-100 rounded-2xl shadow-sm p-4 sm:p-5">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-5 sm:gap-6">
+
+                        <div class="flex flex-col items-center">
+                            <!-- Product Image Placeholder -->
+                            <div
+                                class="w-full max-w-35 mx-auto sm:mx-0 h-36 sm:h-35 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center overflow-hidden">
+
+                                <!-- Add Product Image Here -->
+                                <img [src]="item.product.imageCover" [alt]="item.product.title">
+                            </div>
+                            <!--   In Stock   -->
+                            <div class="mt-5 flex gap-2 items-center  px-3 py-1.5 rounded-full bg-emerald-600">
+                                <i class="fa-solid fa-check text-[12px] text-amber-50"></i>
+                                <span class="text-xs font-bold text-violet-50 ">
+                                    {{item.product.quantity > 0 ? 'In Stock' : 'Out Stock'}}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Product Information -->
+                        <div class="flex flex-col justify-between min-w-0 gap-5">
+
+
+                            <!-- Product Details -->
+                            <div>
+
+                                <h2 class="text-lg font-bold text-slate-900">
+                                    {{item.product.category.name}}
+                                </h2>
+
+
+                                <!-- Category -->
+                                <div class="mt-2">
+
+                                    <span
+                                        class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-medium">
+                                        {{item.product.title}}
+                                    </span>
+                                    <span class="text-xs text-red-600 font-medium">
+                                        SKU: {{item.product._id.slice(0, 8)}}
+                                    </span>
+
+                                </div>
+
+                                <!-- Price -->
+                                <p class="text-lg font-extrabold text-emerald-600 mt-4">
+
+                                    {{item.price}}
+
+                                </p>
+
+                            </div>
+
+
+
+                            <!-- Quantity & Total -->
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+
+
+                                <!-- Quantity Controls -->
+                                <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl p-1">
+
+
+                                    <!-- Decrease -->
+                                    <button type="button" (click)="updateProduct(item.product.id , item.count -1)"
+                                        class="w-9 h-9 rounded-lg bg-white border border-gray-100 text-gray-700 flex items-center justify-center cursor-pointer hover:text-emerald-600 transition-colors">
+
+                                        <i class="fa-solid fa-minus text-xs"></i>
+
+                                    </button>
+
+
+                                    <!-- Quantity -->
+                                    <span class="w-8 text-center text-sm font-bold text-slate-900">
+
+                                        {{item.count}}
+
+                                    </span>
+
+
+                                    <!-- Increase -->
+                                    <button type="button" (click)="updateProduct(item.product.id , item.count + 1)"
+                                        class="w-9 h-9 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer">
+
+                                        <i class="fa-solid fa-plus text-xs"></i>
+
+                                    </button>
+
+                                </div>
+
+
+
+                                <!-- Total Price & Remove -->
+                                <div class="flex items-center gap-4 ml-auto">
+
+
+                                    <!-- Total -->
+                                    <div class="text-right">
+
+                                        <p class="text-xs text-slate-400 mb-1">
+                                            Total
+                                        </p>
+
+                                        <div class="flex items-center gap-1.5">
+
+                                            <span class="text-xl font-extrabold text-slate-900">
+                                                {{item.price * item.count}}
+                                            </span>
+
+                                            <span class="text-sm text-slate-500">
+                                                EGP
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <!-- Remove Button -->
+                                    <button type="button" (click)="deleteItem(item.product.id)"
+                                        class="w-11 h-11 rounded-xl bg-red-50 border border-red-200 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-200 flex items-center justify-center cursor-pointer">
+
+                                        <i class="fa-solid fa-trash-can text-base"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                }
+                @empty {
+                <!-- Empty Cart -->
+                <div class="text-center px-4 max-w-md mx-auto">
+                    <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-gray-50 mb-8">
+                        <i class="fa-solid fa-box-open text-6xl text-gray-300"></i>
+
+                    </div>
+
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Your cart is empty</h2>
+
+                    <p class="text-gray-500 mb-10 text-lg leading-relaxed">
+                        Looks like you haven't added anything to your cart yet. <br class="hidden sm:block" />
+                        Start exploring our products!
+                    </p>
+
+                    <button routerLink="/shop"
+                        class="inline-flex items-center justify-center gap-3 rounded-full bg-emerald-500 px-8 py-4 text-base font-semibold text-white transition-all duration-200 hover:bg-emerald-600 hover:-translate-y-0.5 focus:ring-4 focus:ring-emerald-100 focus:outline-none shadow-sm hover:shadow-md cursor-pointer">
+                        Start Shopping
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                }
+
+
+
+                <!-- ================= Cart Footer Actions ================= -->
+
+                <div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-6 border-t border-gray-200">
+
+
+                    <!-- Continue Shopping -->
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors">
+
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+
+                        Continue Shopping
+
+                    </a>
+
+
+
+                    <!-- Clear Cart -->
+                    <button type="button" (click)="clearCart()"
+                        class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-red-600 transition-colors cursor-pointer">
+
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+
+                        Clear all items
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= Right Side: Order Summary ================= -->
+
+            <div class="lg:col-span-1 min-w-0">
+
+
+                <!-- Summary Card -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+
+
+                    <!-- Green Header -->
+                    <div class="bg-emerald-700 px-5 py-5 sm:px-6">
+
+                        <div class="flex items-center gap-3">
+
+                            <i class="fa-solid fa-lock text-white text-lg"></i>
+
+                            <h2 class="text-lg font-extrabold text-white">
+                                Order Summary
+                            </h2>
+
+                        </div>
+
+                        <p class="text-xs text-emerald-100 mt-1">
+                            {{cartDetails()?.products?.length}} items in your cart
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Summary Content -->
+                    <div class="p-5 sm:p-6">
+
+
+                        <!-- Free Shipping Message -->
+                        <div
+                            class="flex items-center gap-3 bg-emerald-50 border border-emerald-100 rounded-xl p-3.5 mb-5">
+
+                            <i class="fa-solid fa-truck-fast text-emerald-700 text-lg"></i>
+
+                            <div class="flex flex-col gap-1">
+
+                                <span class="text-sm font-bold text-emerald-800">
+                                    Free Shipping!
+                                </span>
+
+                                <span class="text-xs text-emerald-700/80">
+                                    You qualify for free delivery
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Shipping -->
+                        <div class="flex items-center justify-between gap-3 mb-5">
+
+                            <span class="text-sm text-slate-600">
+                                Shipping
+                            </span>
+
+                            <span class="text-sm font-bold text-emerald-700">
+                                FREE
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Divider -->
+                        <div class="border-t border-gray-200 mb-5"></div>
+
+
+
+                        <!-- Total -->
+                        <div class="flex items-center justify-between gap-3 mb-6">
+
+                            <span class="text-base font-bold text-slate-900">
+                                Total
+                            </span>
+
+                            <div class="flex items-center gap-2">
+
+                                <span class="text-2xl font-extrabold text-slate-900">
+                                    {{cartDetails().totalCartPrice}}
+                                </span>
+
+                                <span class="text-xs font-medium text-slate-500">
+                                    EGP
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Secure Checkout Button -->
+                        <button [routerLink]="['/checkout', cartDetails()?._id]" type="button" class="w-full flex items-center justify-center gap-2.5
+                                py-3.5 px-4 rounded-xl
+                                bg-emerald-700 hover:bg-emerald-800
+                                active:scale-[0.99]
+                                text-white text-sm font-bold
+                                shadow-sm hover:shadow-md
+                                transition-all duration-200 cursor-pointer">
+
+                            <i class="fa-solid fa-lock text-sm"></i>
+
+                            <span>Secure Checkout</span>
+                        </button>
+
+
+
+                        <!-- Bottom Features -->
+                        <div class="flex items-center justify-center flex-wrap gap-x-6 gap-y-3 mt-5">
+
+
+                            <!-- Secure Payment -->
+                            <div class="flex items-center gap-1.5">
+
+                                <i class="fa-solid fa-shield-halved text-emerald-700 text-xs"></i>
+
+                                <span class="text-[11px] font-medium text-slate-500">
+                                    Secure Payment
+                                </span>
+
+                            </div>
+
+
+                            <!-- Fast Delivery -->
+                            <div class="flex items-center gap-1.5">
+
+                                <i class="fa-solid fa-truck-fast text-blue-600 text-xs"></i>
+
+                                <span class="text-[11px] font-medium text-slate-500">
+                                    Fast Delivery
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>

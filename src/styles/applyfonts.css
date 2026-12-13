@@ -1,0 +1,17 @@
+@font-face {
+  font-family: 'exo';
+  src: url('/font/Exo-ExtraBold.ttf');
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: 'exo';
+  src: url('/font/Exo-Light.ttf');
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: 'exo';
+  src: url('/font/Exo-SemiBold.ttf');
+  font-weight: 600;
+}
