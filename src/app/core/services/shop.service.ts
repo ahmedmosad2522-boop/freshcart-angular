@@ -9,19 +9,19 @@ export class ShopService {
     private readonly httpClient = inject(HttpClient);
 
     getAllProducts(pageNumber:number): Observable<any> {
-        return this.httpClient.get( environment.baseUrl + `products?page=${pageNumber}` );
+        return this.httpClient.get( environment.baseUrl + `/products?page=${pageNumber}` );
     };
 
     getSingleProduct(productId: string): Observable<any> {
-        return this.httpClient.get( environment.baseUrl + `products/${productId}`);
+        return this.httpClient.get( environment.baseUrl + `/products/${productId}`);
     };
 
     getProductsBySubCategory( subCategoryId:string , pageNumber=1 ): Observable<any> {
-        return this.httpClient.get( `${environment.baseUrl}products?subcategory=${subCategoryId}&page=${pageNumber}`);
+        return this.httpClient.get( `${environment.baseUrl}/products?subcategory=${subCategoryId}&page=${pageNumber}`);
     };
 
     getProductsByCategory( categoryId:string ): Observable<any> {
-        return this.httpClient.get( `${environment.baseUrl}products?category=${categoryId}`  );
+        return this.httpClient.get( `${environment.baseUrl}/products?category=${categoryId}`  );
     };
 
 }

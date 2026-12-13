@@ -10,7 +10,7 @@ export class CategoryService {
 
     GetAllCategories(): Observable<any> {
 
-        return this.httpClient.get( environment.baseUrl + `categories` )
+        return this.httpClient.get( environment.baseUrl + `/categories` )
 
     };
 
@@ -23,7 +23,7 @@ export class CategoryService {
 
     getAllSubCategories():Observable<any> {
 
-        return this.httpClient.get( environment.baseUrl + `subcategories`)
+        return this.httpClient.get( environment.baseUrl + `/subcategories`)
 
     };
 

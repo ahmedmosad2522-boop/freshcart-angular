@@ -10,7 +10,7 @@ export class OrdersService {
 
     
         getUserOrders(userId:string):Observable<any> {
-            return this.httpClient.get( environment.baseUrl + `orders/user/${userId}`)
+            return this.httpClient.get( environment.baseUrl + `/orders/user/${userId}`)
         }
 
 }

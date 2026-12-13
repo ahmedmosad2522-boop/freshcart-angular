@@ -16,22 +16,22 @@ export class AuthService {
     isLogged = signal(false);
 
     signUp(data:object): Observable<any> {
-        return this.httpClient.post(environment.baseUrl + `auth/signup`, data);
+        return this.httpClient.post(environment.baseUrl + `/auth/signup`, data);
     };
     signIn(data:object): Observable<any> {
-        return this.httpClient.post(environment.baseUrl + `auth/signin`, data);
+        return this.httpClient.post(environment.baseUrl + `/auth/signin`, data);
     };
 
     forgetPassword(data:object): Observable<any> {
-        return this.httpClient.post(environment.baseUrl + `auth/forgotPasswords`, data);
+        return this.httpClient.post(environment.baseUrl + `/auth/forgotPasswords`, data);
     };
 
     verifyResetCode(data:object):Observable<any> {
-        return this.httpClient.post(environment.baseUrl + `auth/verifyResetCode`, data);
+        return this.httpClient.post(environment.baseUrl + `/auth/verifyResetCode`, data);
     };
 
     resetPassword(data:object):Observable<any> {
-        return this.httpClient.put(environment.baseUrl + `auth/resetPassword`, data);
+        return this.httpClient.put(environment.baseUrl + `/auth/resetPassword`, data);
     };
 
     singOut(): void {
